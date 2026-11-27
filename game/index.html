@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horizon Wings</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1a2a3a; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #hud { position: fixed; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; }
+  .hud-box { position: absolute; background: rgba(0, 0, 0, 0.6); border: 2px solid #4488ff; border-radius: 8px; padding: 10px 16px; color: #e0f0ff; font-family: 'Courier New', monospace; font-size: 14px; line-height: 1.6; text-shadow: 0 0 4px #0044aa; }
+  .hud-box .label { color: #88ccff; font-size: 11px; text-transform: uppercase; }
+  .hud-box .value { font-size: 20px; font-weight: bold; }
+  #altitude { top: 20px; left: 20px; min-width: 140px; }
+  #speed { top: 20px; right: 20px; min-width: 140px; }
+  #heading { bottom: 20px; left: 20px; min-width: 140px; }
+  #artificial-horizon { bottom: 20px; right: 20px; width: 180px; height: 180px; border-radius: 50%; padding: 0; overflow: hidden; background: rgba(0, 0, 0, 0.7); }
+  #crosshair { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; pointer-events: none; }
+  #crosshair svg { width: 100%; height: 100%; }
+  #compass { bottom: 220px; right: 20px; min-width: 180px; }
+  #flaps { bottom: 120px; right: 20px; }
+  #gear { bottom: 70px; right: 20px; }
+  #throttle { bottom: 20px; left: 180px; min-width: 140px; }
+  @media (max-width: 800px) {
+    .hud-box { font-size: 12px; padding: 8px 12px; }
+    .hud-box .value { font-size: 16px; }
+    #artificial-horizon { width: 140px; height: 140px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Horizon Wings: fly through the canyon, land on the runway"></canvas>
+<div id="hud">
+  <div id="altitude" class="hud-box"><div class="label">Altitude</div><div class="value" id="altitude-value">0</div><div class="label">ft MSL</div></div>
+  <div id="speed" class="hud-box"><div class="label">Airspeed</div><div class="value" id="speed-value">0</div><div class="label">knots</div></div>
+  <div id="heading" class="hud-box"><div class="label">Heading</div><div class="value" id="heading-value">000</div><div class="label">deg</div></div>
+  <div id="throttle" class="hud-box"><div class="label">Throttle</div><div class="value" id="throttle-value">0</div><div class="label">%</div></div>
+  <div id="compass" class="hud-box"><div class="label">Compass</div><div class="value" id="compass-value">N</div></div>
+  <div id="flaps" class="hud-box"><div class="label">Flaps</div><div class="value" id="flaps-value">UP</div></div>
+  <div id="gear" class="hud-box"><div class="label">Gear</div><div class="value" id="gear-value">DOWN</div></div>
+  <div id="artificial-horizon" class="hud-box">
+    <canvas id="horizon-canvas" width="180" height="180" style="width:100%;height:100%;display:block;"></canvas>
+  </div>
+  <div id="crosshair">
+    <svg viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="18" fill="none" stroke="#4488ff" stroke-width="2" opacity="0.8"/>
+      <line x1="20" y1="6" x2="20" y2="14" stroke="#4488ff" stroke-width="2" opacity="0.8"/>
+      <line x1="20" y1="26" x2="20" y2="34" stroke="#4488ff" stroke-width="2" opacity="0.8"/>
+      <line x1="6" y1="20" x2="14" y2="20" stroke="#4488ff" stroke-width="2" opacity="0.8"/>
+      <line x1="26" y1="20" x2="34" y2="20" stroke="#4488ff" stroke-width="2" opacity="0.8"/>
+      <circle cx="20" cy="20" r="4" fill="none" stroke="#4488ff" stroke-width="1.5" opacity="0.6"/>
+    </svg>
+  </div>
+</div>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.min.js"
+  }
+}
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
