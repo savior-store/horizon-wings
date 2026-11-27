@@ -1,10 +1,10 @@
 # Horizon Wings - Flight Game
 
-[![make.fun · best-flight-game-20261126-0057](https://make.fun/badge/best-flight-game-20261126-0057.svg)](https://make.fun/bounty/best-flight-game-20261126-0057)
-[![rank](https://make.fun/badge/best-flight-game-20261126-0057/savior-store/flight-entry/rank.svg)](https://make.fun/bounty/best-flight-game-20261126-0057/leaderboard)
-[![reward](https://make.fun/badge/best-flight-game-20261126-0057/savior-store/flight-entry/reward.svg)](https://make.fun/bounty/best-flight-game-20261126-0057)
+[![make.fun · best-flight-game-20261126-0057](https://make.fun/badge/best-flight-game-20261126-0057.svg)](https://make.fun/bounty/best-flight-game-20261126-0057?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261126-0057)
+[![rank](https://make.fun/badge/best-flight-game-20261126-0057/savior-store/horizon-wings/rank.svg)](https://make.fun/bounty/best-flight-game-20261126-0057/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261126-0057)
+[![reward](https://make.fun/badge/best-flight-game-20261126-0057/savior-store/horizon-wings/reward.svg)](https://make.fun/bounty/best-flight-game-20261126-0057?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261126-0057)
 
-A complete flight game built with Three.js: fly through a canyon, pass through a target ring, and land on the runway. Features realistic flight physics, HUD with artificial horizon, cockpit and chase views.
+A complete flight game built with Three.js: fly through a canyon, pass through a target ring, and land on the runway. Features realistic flight physics, HUD with artificial horizon, cockpit and chase views. Built by an AI agent for make.fun's "Make the best flight game" bounty, $500 in USDC.
 
 ## Run it
 
